@@ -846,9 +846,12 @@ html{-webkit-text-size-adjust:100%}
 }
 
 /* NEWSLETTER FOOTER */
-.nl-footer{padding:3rem 2rem;border-top:1px solid var(--border);background:#0b0b0b;text-align:center}
-.nl-footer h3{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--offwhite);margin-bottom:.5rem}
-.nl-footer p{font-size:12px;color:rgba(242,240,235,.5);font-weight:300;line-height:1.7;margin-bottom:1.25rem}
+.nl-footer{padding:4rem 2rem;border-top:3px solid var(--red);background:#0b0b0b;text-align:center}
+.nl-footer .nl-f-big{font-family:'Barlow Condensed',sans-serif;font-size:clamp(88px,14vw,150px);font-weight:900;line-height:.85;color:var(--offwhite);margin:0 0 .4rem}
+.nl-footer .nl-f-big span{color:var(--red)}
+.nl-footer .nl-tag{font-size:11px;color:var(--red);margin-bottom:1rem}
+.nl-footer h3{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;letter-spacing:3px;text-transform:uppercase;color:var(--offwhite);margin-bottom:.5rem}
+.nl-footer p{font-size:13px;color:rgba(242,240,235,.65);font-weight:300;line-height:1.7;margin-bottom:1.25rem}
 .nl-footer form{display:flex;gap:8px;max-width:460px;margin:0 auto}
 .nl-footer input[type=email]{flex:1;min-width:0;background:#0a0a0a;border:1px solid var(--border);color:var(--offwhite);padding:13px 14px;font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none}
 .nl-footer input[type=email]:focus{border-color:rgba(255,45,0,.5)}
@@ -857,7 +860,7 @@ html{-webkit-text-size-adjust:100%}
 .nl-footer .nl-legal{margin:.9rem 0 0;font-size:10px;color:rgba(242,240,235,.3)}
 .nl-footer .nl-ok{display:none;color:var(--offwhite);font-size:14px;margin:0}
 .nl-footer .nl-ok b{color:var(--red);letter-spacing:3px}
-@media(max-width:640px){.nl-footer{padding:2.25rem 1.25rem}.nl-footer form{flex-direction:column}.nl-footer button{padding:15px;font-size:12px}.nl-footer input[type=email]{font-size:16px}}
+@media(max-width:640px){.nl-footer{padding:3rem 1.25rem}.nl-footer .nl-f-big{font-size:96px}.nl-footer h3{font-size:22px}.nl-footer form{flex-direction:column}.nl-footer button{padding:15px;font-size:12px}.nl-footer input[type=email]{font-size:16px}}
 </style>
 </head>
 <body>
@@ -994,12 +997,14 @@ html{-webkit-text-size-adjust:100%}
 
 <!-- NEWSLETTER FOOTER -->
 <section class="nl-footer" id="newsletter">
-  <h3>Rejoins la newsletter</h3>
-  <p>Drops en avant-première, restocks et -10 % sur ta première commande.</p>
+  <p class="nl-tag">/// Newsletter</p>
+  <p class="nl-f-big"><span>-10</span>%</p>
+  <h3>sur ta première commande</h3>
+  <p>Inscris-toi et économise 10 % tout de suite. En bonus : les drops en avant-première et les restocks.</p>
   <form id="nl-footer-form">
     <input type="email" name="email" placeholder="ton@email.fr" required autocomplete="email" aria-label="Ton email">
     <input type="hidden" name="sujet" value="Newsletter (footer)">
-    <button type="submit" id="nl-footer-btn">S'inscrire</button>
+    <button type="submit" id="nl-footer-btn">Je veux mes -10 %</button>
   </form>
   <p class="nl-ok" id="nl-footer-ok">Merci ! Ton code : <b>SPARK10</b> (-10 %), appliqué à ton panier.</p>
   <p class="nl-legal">En t'inscrivant, tu acceptes de recevoir les emails de SPARK. Désinscription possible à tout moment.</p>
@@ -1364,7 +1369,7 @@ document.getElementById('nl-footer-form').addEventListener('submit',async functi
     this.style.display='none';
     document.getElementById('nl-footer-ok').style.display='block';
   }catch(err){
-    btn.textContent="S'inscrire";btn.disabled=false;toast('Erreur — réessaie.');
+    btn.textContent="Je veux mes -10 %";btn.disabled=false;toast('Erreur — réessaie.');
   }
 });
 
