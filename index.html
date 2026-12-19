@@ -621,6 +621,7 @@ footer{
   display:flex;align-items:center;justify-content:center
 }
 .prod-main-img img{width:100%;height:100%;object-fit:cover}
+.prod-main-img img.is-flat{object-fit:contain;background:#e0dedf}
 .prod-thumbs{display:flex;gap:8px}
 .prod-thumb{
   width:70px;height:70px;overflow:hidden;cursor:pointer;
@@ -1126,12 +1127,12 @@ html{-webkit-text-size-adjust:100%}
 <script>
 const IMG={"spk01":"/img/spk01.webp","spk02":"/img/spk02.webp","spk03":"/img/spk03.webp","spk04":"/img/spk04.webp","spk05":"/img/spk05.webp","spk06":"/img/spk06.webp","spk07":"/img/spk07.webp"};
 const products=[
+  {id:'spk07',ref:'SPK-07',name:'ESSENTIEL',sub:'Tee Oversize · Logo Poitrine',price:25,ltd:false,stock:20,available:true},
   {id:'spk01',ref:'SPK-01',name:'SIGNATURE',sub:'Tee Oversize · Dos Imprimé',price:33,ltd:false,stock:18,available:true},
   {id:'spk02',ref:'SPK-02',name:'VELOCITY',sub:'Tee Oversize · Effet Vitesse',price:33,ltd:false,stock:22,available:true},
   {id:'spk03',ref:'SPK-03',name:'STATIC',sub:'Tee Oversize · Op-Art',price:36,ltd:false,stock:15,available:true},
   {id:'spk04',ref:'SPK-04',name:'STACK',sub:'Tee Oversize · Typographique',price:33,ltd:false,stock:20,available:true},
   {id:'spk05',ref:'SPK-05',name:'BOLT',sub:'Tee Oversize · Graphique',price:36,ltd:false,stock:9,available:true},
-  {id:'spk07',ref:'SPK-07',name:'ESSENTIEL',sub:'Tee Oversize · Logo Poitrine',price:25,ltd:false,stock:20,available:true},
   {id:'spk06',ref:'SPK-06',name:'ALL-OVER',sub:'Tee Oversize · Full Print · Limited',price:42,ltd:true,stock:5,available:false},
 ];
 const sizes=['S','M','L'];
@@ -1179,6 +1180,7 @@ function openProd(id){
 
   // Main image = product image, thumbs = 3 views from PROD_VIEWS
   document.getElementById('prod-main-src').src = IMG[id];
+  document.getElementById('prod-main-src').classList.remove('is-flat');
   
   // Thumbs: product img + 3 views
   const thumbsEl = document.getElementById('prod-thumbs');
@@ -1224,7 +1226,7 @@ function switchView(el, pos){
   el.classList.add('active');
 }
 function switchThumb(el, src){
-  document.getElementById('prod-main-src').src = src;
+  const m=document.getElementById('prod-main-src'); m.src = src; m.classList.toggle('is-flat', src.indexOf('-flat')>-1);
   document.querySelectorAll('.prod-thumb').forEach(t => t.classList.remove('active'));
   el.classList.add('active');
 }
